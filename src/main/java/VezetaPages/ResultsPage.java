@@ -137,30 +137,60 @@ public class ResultsPage {
     }
 
 
-    public void SelectDayForBooking() throws InterruptedException {
-        if(driver.findElement((BookingDay)).getText().equals("Today"))
+    public void SelectDayForBooking(String DayBooking) throws InterruptedException {
+        if(DayBooking.equals("Today"))
         {
             BookingScheduleForDoctor=driver.findElements(BookingTime);
-
         }
-        else if(driver.findElement((BookingDay)).getText().equals("Tomorrow"))
+        else if (DayBooking.equals("Tomorrow"))
         {
-
+            BookingScheduleForDoctor=driver.findElements(BookingTime);
+        }
+        else if(DayBooking.equals(driver.findElement(By.xpath("//div[contains(@data-autotestid,\"title\") and text() != \"Today\" and text() !=\"Tomorrow\"]")).getText()))
+        {
             BookingScheduleForDoctor=driver.findElements(BookingTime);
         }
         else
         {
-
-            BookingScheduleForDoctor=driver.findElements(BookingTime);
+            System.out.println("invalid Day");
         }
         System.out.println(driver.findElement(BookingDay).getText());
-
+        String TemDay=driver.findElement(BookingDay).getText();
         for(WebElement element : BookingScheduleForDoctor)
         {
             wait.until(ExpectedConditions.elementToBeClickable(element));
             System.out.println(element.getText());
-            action.moveToElement(element).click().perform();
-            
+            if(!element.getText().equals("No Available Appointments"))
+            {
+                if(isClickable(element))
+                {
+                    action.moveToElement(element).click().perform();
+                }
+
+            }
+            else
+            {
+                if(TemDay.equals("Today"))
+                {
+                    TemDay="Tomorrow";
+                    SelectDayForBooking(TemDay);
+                    break;
+                }
+                else if (TemDay.equals("Tomorrow"))
+                {
+                   TemDay=driver.findElement(By.xpath("//div[contains(@data-autotestid,\"title\") and text() != \"Today\" and text() !=\"Tomorrow\"]")).getText();
+                  SelectDayForBooking(TemDay);
+                  break;
+                }
+                else
+                {
+                   TemDay="Today";
+                    SelectDayForBooking(TemDay);
+                    break;
+                }
+            }
+
+
         }
 
 

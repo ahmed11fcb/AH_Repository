@@ -1,7 +1,4 @@
-import VezetaPages.Browsers;
-import VezetaPages.HomePage;
-import VezetaPages.ResultsPage;
-import VezetaPages.SignUpPage;
+import VezetaPages.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterTest;
@@ -14,6 +11,8 @@ public class HomeTest extends Browsers {
     HomePage homepage;
     ResultsPage resultsPage;
     SignUpPage signUpPage;
+    LoginPage loginPage;
+    BookingPage bookingPage;
     public HomeTest()
     {
         driver=new ChromeDriver();
@@ -28,22 +27,33 @@ public class HomeTest extends Browsers {
         homepage=new HomePage(driver);
 
     }
-    @Test(priority = 1)
+
+    @Test
+    public void TestLogin()
+    {
+        homepage.ClickLoginButton();
+        loginPage=new LoginPage(driver);
+        loginPage.EnterLoginData();
+        loginPage.ClickOnLoginButton();
+    }
+    @Test
     public void TestSignUp()
     {
         homepage.ClickSignUpButton();
         signUpPage=new SignUpPage(driver);
         signUpPage.EnterSignUpData();
+        signUpPage.ClickJoinNowButton();
     }
-    @Test(priority = 1)
+    @Test
     public void HomePageTest()
     {
         homepage.SelectDoctorSpeciality();
         homepage.SelectCity();
         homepage.SelectArea();
+        homepage.SearchByDoctorName();
         homepage.ClickSearchButton();
     }
-    @Test(priority = 2)
+    @Test
     public void ResultsPageTest()
     {
         homepage.SelectDoctorSpeciality();
@@ -59,14 +69,20 @@ public class HomeTest extends Browsers {
         else
             Assert.assertTrue(false);
     }
-    @Test(priority = 3)
+    @Test
     public void TestBooking() throws InterruptedException {
         homepage.SelectDoctorSpeciality();
         homepage.SelectCity();
         homepage.SelectArea();
         homepage.ClickSearchButton();
         resultsPage=new ResultsPage(driver);
-        resultsPage.SelectDayForBooking();
+        resultsPage.SelectDayForBooking("Today");
+
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3000));
+
+        bookingPage=new BookingPage(driver);
+        bookingPage.EnterBookingData();
+        bookingPage.ClickBookButton();
     }
 
 //    @AfterTest

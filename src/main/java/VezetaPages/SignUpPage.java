@@ -47,7 +47,7 @@ WebDriverWait wait;
         FieldBirthDate=By.id("date-input__input");
         Password=By.id("formik-input__input--password");
         AddInsurance=By.xpath("//span[contains(@class,\"ToggleBtn\")]");
-        JoinNowButton=By.id("Generated_Button_ID_951");
+        JoinNowButton=By.xpath("//button[text()=\"JOIN NOW\"]");
         CalenderXpath=By.xpath("//div[contains(@class,\"react-calendar__viewContainer\")]");
 
         PrevBy_10_Arrow=By.xpath("//button[contains(@class,\"prev-button\")]");
@@ -81,7 +81,7 @@ WebDriverWait wait;
         }
 
         BirthDateCalender=null;
-        Select_Month=By.xpath("//abbr[contains(@aria-label,\"\")]");
+        Select_Month=By.xpath("//button[contains(@class,\"react-calendar__tile react-calendar__year-view__months__month\")]");
         BirthDateCalender=driver.findElements(Select_Month);
 
         for(WebElement element : BirthDateCalender)
@@ -89,18 +89,19 @@ WebDriverWait wait;
             if(element.getText().equals(Month))
             {
               action.moveToElement(element).click().perform();
+              break;
             }
         }
 
         BirthDateCalender=null;
-        Select_BirthDay=By.xpath("//button/abbr[contains(@aria-label,\"\")]");
+        Select_BirthDay=By.xpath("//button[contains(@class ,\"react-calendar__tile react-calendar__month-view__days__day\")]");
         BirthDateCalender=driver.findElements(Select_BirthDay);
         for(WebElement element : BirthDateCalender)
         {
             if(element.getText().equals(String.valueOf(Day)))
             {
-                wait.until(ExpectedConditions.elementToBeClickable(element));
                 action.moveToElement(element).click().perform();
+                break;
             }
         }
 
@@ -111,10 +112,11 @@ WebDriverWait wait;
         driver.findElement(Yourname).sendKeys("Ahmed");
         driver.findElement(MobileNumber).sendKeys("01154222743");
         driver.findElement(EmailAddress).sendKeys("ah736048@gmail.com");
+        driver.findElement(MaleGenderButton).click();
         driver.findElement(FieldBirthDate).click();
         SelectBirthDate(2000,"November",14);
         driver.findElement(Password).sendKeys("Ahmed@home123");
-        driver.findElement(AddInsurance).click();
+        //driver.findElement(AddInsurance).click();
     }
 
     public void ClickJoinNowButton()

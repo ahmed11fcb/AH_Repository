@@ -6,6 +6,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.tracing.opentelemetry.SeleniumSpanExporter;
 
+import javax.print.Doc;
 import javax.swing.*;
 import java.util.Random;
 
@@ -24,8 +25,10 @@ public class HomePage {
      By SelectCityElement;
       By SelectAreaElemnt;
      By SearchButton ;
+     By DoctorName ;
 
      By SignUpButton ;
+     By LoginButton;
     public HomePage(WebDriver driver)
     {
         this.driver=driver;
@@ -42,8 +45,10 @@ public class HomePage {
         SelectSpecialityElement=By.xpath(SpcialityXpath);
         SelectCityElement=By.xpath(CityXpath);
         SelectAreaElemnt=By.xpath(AreaXpath);
+        DoctorName=By.xpath("//input[contains(@data-testid,\"search-bar__text-input-doctorNameText__text-input\")]");
         SearchButton=By.xpath("//div[contains(@data-testid,\"search-button\")]");
         SignUpButton=By.id("Header_button_link_Sign Up--false");
+        LoginButton=By.id("Header_nav_link_Login--false");
     }
 
     public void SelectDoctorSpeciality()
@@ -65,6 +70,12 @@ public class HomePage {
         action.moveToElement(driver.findElement(SelectAreaElemnt)).click().perform();
     }
 
+    public void SearchByDoctorName()
+    {
+        driver.findElement(DoctorName).click();
+        driver.findElement(DoctorName).sendKeys("ahmed");
+    }
+
     public void ClickSearchButton()
     {
         driver.findElement(SearchButton).click();
@@ -73,5 +84,10 @@ public class HomePage {
     public void ClickSignUpButton()
     {
         driver.findElement(SignUpButton).click();
+    }
+
+    public void ClickLoginButton()
+    {
+        driver.findElement(LoginButton).click();
     }
 }
